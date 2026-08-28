@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Validation de la commande</h2>
+<br>
+<form method="POST" style="background:#fff; padding:20px; border-radius:8px; max-width:500px;">
+  <div style="margin-bottom:15px;">
+    <label>Nom complet *</label>
+    <input type="text" name="nom" required style="width:100%; padding:8px; margin-top:5px;">
+  </div>
+  <div style="margin-bottom:15px;">
+    <label>Téléphone (WhatsApp) *</label>
+    <input type="tel" name="telephone" required style="width:100%; padding:8px; margin-top:5px;">
+  </div>
+  <div style="margin-bottom:15px;">
+    <label>Quartier / Adresse de livraison *</label>
+    <input type="text" name="quartier" required style="width:100%; padding:8px; margin-top:5px;">
+  </div>
+  <div style="margin-bottom:15px;">
+    <label>Mode de paiement</label>
+    <select name="mode_paiement" style="width:100%; padding:8px; margin-top:5px;">
+      <option value="Paiement à la livraison">Paiement à la livraison</option>
+      <option value="T-Money / Flooz">T-Money / Flooz</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary" style="width:100%;">Confirmer la commande ({{ "{:,}".format(total) }} FCFA)</button>
+</form>
+{% endblock %}

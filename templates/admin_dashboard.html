@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+  <h2>Tableau de Bord Administrateur</h2>
+  <a href="/admin/logout" class="btn btn-dark">Déconnexion</a>
+</div>
+
+<div style="background:#fff; padding:20px; border-radius:8px; margin-bottom:20px;">
+  <h3>Chiffre d'affaires total : <span style="color:#27ae60;">{{ "{:,}".format(ca) }} FCFA</span></h3>
+</div>
+
+<h3>Commandes récentes</h3>
+<br>
+{% if commandes %}
+  <table style="width:100%; background:#fff; border-collapse:collapse;">
+    <thead>
+      <tr style="border-bottom:2px solid #eee; text-align:left; padding:10px;">
+        <th style="padding:10px;">ID</th>
+        <th style="padding:10px;">Client</th>
+        <th style="padding:10px;">Téléphone</th>
+        <th style="padding:10px;">Total</th>
+        <th style="padding:10px;">Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in commandes %}
+      <tr style="border-bottom:1px solid #eee;">
+        <td style="padding:10px;">{{ c.id }}</td>
+        <td style="padding:10px;">{{ c.nom }}</td>
+        <td style="padding:10px;">{{ c.telephone }}</td>
+        <td style="padding:10px; font-weight:bold;">{{ "{:,}".format(c.total) }} FCFA</td>
+        <td style="padding:10px;">{{ c.statut }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>Aucune commande enregistrée pour le moment.</p>
+{% endif %}
+{% endblock %}

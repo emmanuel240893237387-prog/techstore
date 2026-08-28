@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Mon Panier</h2>
+<br>
+{% if articles %}
+  <table style="width:100%; background:#fff; border-collapse:collapse; margin-bottom:20px;">
+    <thead>
+      <tr style="border-bottom:2px solid #eee; text-align:left; padding:10px;">
+        <th style="padding:10px;">Produit</th>
+        <th style="padding:10px;">Prix</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in articles %}
+      <tr style="border-bottom:1px solid #eee;">
+        <td style="padding:10px;">{{ a.nom }}</td>
+        <td style="padding:10px; font-weight:bold;">{{ "{:,}".format(a.prix) }} FCFA</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div style="font-size:18px; font-weight:bold; margin-bottom:20px;">
+    Total : {{ "{:,}".format(total) }} FCFA
+  </div>
+  <div style="display:flex; gap:10px;">
+    <a href="/checkout" class="btn btn-primary">Passer la commande</a>
+    <a href="/vider_panier" class="btn btn-dark">Vider le panier</a>
+  </div>
+{% else %}
+  <p>Votre panier est vide. <a href="/catalogue">Voir le catalogue</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore - E-commerce</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+    body { background-color: #f8fafc; color: #1e293b; padding: 20px; }
+    .header { background: #0f172a; color: white; padding: 15px 20px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+    .header h1 { font-size: 20px; font-weight: bold; color: #10b981; }
+    .header a { background: #10b981; color: white; text-decoration: none; padding: 8px 15px; border-radius: 6px; font-weight: bold; font-size: 14px; }
+    .hero { background: linear-gradient(135deg, #1e293b, #0f172a); color: white; padding: 25px; border-radius: 12px; text-align: center; margin-bottom: 30px; }
+    .hero h2 { margin-bottom: 8px; font-size: 22px; }
+    .hero p { color: #94a3b8; font-size: 14px; }
+    .section-title { border-bottom: 3px solid #10b981; display: inline-block; padding-bottom: 5px; margin-bottom: 20px; font-size: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-bottom: 40px; }
+    .card { background: white; border-radius: 10px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center; border: 1px solid #e2e8f0; }
+    .card img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+    .card h3 { font-size: 16px; margin: 5px 0; color: #1e293b; }
+    .card .details { font-size: 12px; color: #64748b; margin-bottom: 8px; }
+    .card .prix { font-weight: bold; color: #10b981; font-size: 16px; margin-bottom: 12px; }
+    .btn-buy { display: block; width: 100%; background: #10b981; color: white; padding: 10px 0; border-radius: 6px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; }
+    .form-container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); max-width: 500px; margin: 0 auto 30px auto; }
+    .form-container input, .form-container select { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>⚡ TechStore</h1>
+    <a href="/panier">🛒 Voir le panier</a>
+  </div>
+
+  <div class="hero">
+    <h2>High-Tech & Offres Informatiques</h2>
+    <p>Commandez vos smartphones, ordinateurs et accessoires en ligne.</p>
+  </div>
+
+  <h2 class="section-title">Articles en Stock</h2>
+
+  <div class="grid">
+    {% for a in articles %}
+    <div class="card">
+      {% if a.image %}
+        <img src="{{ a.image }}" alt="{{ a.nom }}">
+      {% endif %}
+      <h3>{{ a.nom }}</h3>
+      {% if a.details %}
+        <p class="details">{{ a.details }}</p>
+      {% endif %}
+      <p class="prix">{{ "{:,}".format(a.prix) }} FCFA</p>
+      <a href="/ajouter_panier/{{ a.id }}" class="btn-buy">Ajouter au panier</a>
+    </div>
+    {% else %}
+    <p>Aucun produit disponible pour le moment.</p>
+    {% endfor %}
+  </div>
+
+  <div class="form-container">
+    <h3 class="section-title" style="font-size: 16px;">Espace Vendeur : Publier un produit</h3>
+    <form action="/ajouter_produit" method="POST" style="margin-top: 15px;">
+      <input type="text" name="nom" placeholder="Nom de l'article (ex: iPhone 15 Pro)" required>
+      <select name="categorie">
+        <option value="Smartphone">Smartphone</option>
+        <option value="Ordinateur">Ordinateur</option>
+        <option value="Accessoire">Accessoire</option>
+      </select>
+      <input type="text" name="details" placeholder="Caractéristique (ex: 256 Go, 8 Go RAM)">
+      <input type="url" name="image" placeholder="Lien URL de l'image (http://...)">
+      <input type="number" name="prix" placeholder="Prix en FCFA" required>
+      <button type="submit" class="btn-buy">Mettre en vente</button>
+    </form>
+  </div>
+
+</body>
+</html>

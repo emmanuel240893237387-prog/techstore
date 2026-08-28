@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Suivi de commande</h2>
+<br>
+<form method="POST" style="background:#fff; padding:20px; border-radius:8px; max-width:400px; margin-bottom:20px;">
+  <label>Saisissez votre numéro de commande :</label>
+  <input type="text" name="numero_commande" placeholder="ex: TS-1001" required style="width:100%; padding:8px; margin:10px 0;">
+  <button type="submit" class="btn btn-dark" style="width:100%;">Rechercher</button>
+</form>
+
+{% if commande %}
+<div style="background:#fff; padding:20px; border-radius:8px; max-width:500px;">
+  <h3>Statut : <span style="color:var(--primary);">{{ commande.statut }}</span></h3>
+  <p><strong>Client :</strong> {{ commande.nom }}</p>
+  <p><strong>Adresse :</strong> {{ commande.quartier }}, {{ commande.ville }}</p>
+  <p><strong>Total :</strong> {{ "{:,}".format(commande.total) }} FCFA</p>
+</div>
+{% endif %}
+{% endblock %}
