@@ -122,3 +122,30 @@ def admin_logout():
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
+import os
+from flask import Flask, render_template, request, redirect, url_for
+
+app = Flask(__name__)
+
+products = []
+
+@app.route('/', methods=['GET', 'POST'])
+def home():
+    if request.method == 'POST':
+        title = request.form.get('title')
+        price = request.form.get('price')
+        description = request.form.get('description')
+
+        if title and price:
+            products.append({
+                'title': title,
+                'price': price,
+                'description': description
+            })
+        return redirect(url_for('home'))
+
+    return render_template('index.html', products=products)
+
+if __name__ == '__main__':
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port)
